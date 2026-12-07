@@ -1,0 +1,1864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Services | Website Development</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --green:#35ef4c;
+  --dark:#06170f;
+  --forest:#07351e;
+  --white:#fff;
+  --light:#f3f8f5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
+}
+
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--light);
+  color:#102019;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+/* HEADER */
+
+.header {
+  height:75px;
+  background:var(--dark);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-icon {
+  font-size:40px;
+}
+
+.logo b {
+  font-size:22px;
+}
+
+.logo i {
+  color:var(--green);
+  font-style:normal;
+}
+
+.logo small {
+  display:block;
+  color:#b9cabe;
+  font-size:10px;
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.nav a {
+  padding:11px 14px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:30px;
+  color:white;
+}
+
+.nav a:hover {
+  background:var(--green);
+  color:var(--dark);
+}
+
+.call {
+  background:var(--green);
+  color:var(--dark);
+  padding:12px 17px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.menu {
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:27px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:480px;
+  background:
+  radial-gradient(circle at 80% 40%,#087b30,#06351e 40%,#041b11 85%);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:55px 6%;
+  gap:25px;
+  overflow:hidden;
+}
+
+.tag {
+  display:inline-block;
+  padding:8px 14px;
+  background:#164a2b;
+  color:#a8ffb2;
+  border:1px solid #287a3e;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.hero h1 {
+  font-size:clamp(38px,4.5vw,62px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin:20px 0 15px;
+}
+
+.hero h1 em {
+  color:var(--green);
+  font-style:normal;
+}
+
+.hero p {
+  color:#dcebe0;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 20px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:800;
+  border:none;
+}
+
+.green {
+  background:var(--green);
+  color:#06210e;
+}
+
+.outline {
+  border:1px solid white;
+  color:white;
+}
+
+.benefits {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* DEVICE MOCKUP */
+
+.devices {
+  height:330px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.laptop {
+  width:82%;
+  position:relative;
+  z-index:2;
+}
+
+.screen {
+  padding:10px;
+  background:#18251d;
+  border:5px solid #aab7ae;
+  border-radius:15px;
+  box-shadow:0 20px 35px #0008;
+}
+
+.browser {
+  background:white;
+  color:#123c24;
+  padding:8px;
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.preview {
+  height:210px;
+  background:linear-gradient(130deg,#164c2d,#5c9ba7);
+  color:white;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.preview h2 {
+  font-size:27px;
+}
+
+.preview p {
+  font-size:11px;
+  color:white;
+}
+
+.preview b {
+  background:var(--green);
+  color:#06210e;
+  padding:9px 15px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.base {
+  width:110%;
+  margin-left:-5%;
+  height:12px;
+  background:linear-gradient(#ddd,#53645a);
+  border-radius:0 0 15px 15px;
+}
+
+.phone {
+  position:absolute;
+  z-index:3;
+  width:110px;
+  height:225px;
+  right:0;
+  bottom:0;
+  background:white;
+  border:5px solid #aab7ae;
+  border-radius:23px;
+  padding:15px 7px;
+  transform:rotate(5deg);
+  color:#153b23;
+  box-shadow:0 15px 30px #0007;
+}
+
+.notch {
+  position:absolute;
+  top:0;
+  left:28px;
+  width:45px;
+  height:9px;
+  background:#111;
+  border-radius:0 0 10px 10px;
+}
+
+.phone-head {
+  font-size:7px;
+  margin-bottom:8px;
+}
+
+.phone-preview {
+  height:110px;
+  background:linear-gradient(140deg,#164c2d,#6199a8);
+  color:white;
+  padding:17px 7px;
+}
+
+.phone-preview h3 {
+  font-size:13px;
+}
+
+.phone-preview small {
+  font-size:7px;
+}
+
+.phone-lines {
+  height:25px;
+  background:repeating-linear-gradient(
+    to bottom,#dce7df 0 4px,white 4px 9px
+  );
+  margin:8px 3px;
+}
+
+.phone-btn {
+  background:var(--green);
+  padding:5px;
+  text-align:center;
+  font-size:7px;
+  border-radius:15px;
+}
+
+/* SECTION */
+
+.section {
+  max-width:1300px;
+  margin:auto;
+  padding:45px 25px;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.heading h2 {
+  font-size:29px;
+}
+
+.heading p {
+  color:#718076;
+  font-size:13px;
+  margin-top:7px;
+}
+
+/* SERVICES */
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.service {
+  min-height:135px;
+  background:white;
+  border:1px solid #e0eae3;
+  border-radius:17px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  text-align:center;
+  box-shadow:0 8px 20px #092f1810;
+  transition:.25s;
+}
+
+.service:hover {
+  transform:translateY(-5px);
+  border-color:#35ef4c;
+}
+
+.service span {
+  font-size:38px;
+  color:#087b2d;
+}
+
+.service b {
+  font-size:14px;
+}
+
+/* PACKAGES */
+
+.packages {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.package-card {
+  background:white;
+  border:1px solid #dce9df;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 20px #092f1810;
+  position:relative;
+  transition:.25s;
+}
+
+.package-card:hover {
+  transform:translateY(-4px);
+}
+
+.package-top {
+  background:linear-gradient(130deg,#071d12,#104326);
+  color:white;
+  padding:20px;
+}
+
+.package-top h3 {
+  font-size:17px;
+}
+
+.package-price {
+  color:var(--green);
+  font-size:28px;
+  font-weight:900;
+  margin-top:9px;
+}
+
+.package-subtitle {
+  color:#c7d8cd;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.package-preview {
+  padding:17px 20px 5px;
+  list-style:none;
+  min-height:100px;
+}
+
+.package-preview li {
+  font-size:12px;
+  margin-bottom:10px;
+  color:#46574b;
+}
+
+.package-preview li::before {
+  content:"✓";
+  color:#19b93b;
+  margin-right:8px;
+  font-weight:bold;
+}
+
+.package-actions {
+  padding:12px 18px 17px;
+}
+
+.package-actions button {
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:25px;
+  background:#075c28;
+  color:white;
+  font-weight:bold;
+}
+
+.package-actions button:hover {
+  background:#0b8737;
+}
+
+.package-icon {
+  display:none;
+}
+
+.popular-tag {
+  position:absolute;
+  top:0;
+  right:15px;
+  background:var(--green);
+  color:#06210e;
+  padding:5px 10px;
+  border-radius:0 0 8px 8px;
+  font-size:9px;
+  font-weight:900;
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about-image {
+  min-height:240px;
+  background:linear-gradient(135deg,#d7ffe0,#f1fff3);
+  border:1px solid #a9f0b5;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+}
+
+.code-art {
+  width:75%;
+  background:#0b2015;
+  color:#66f27a;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 15px 30px #063a1a33;
+  transform:rotate(-3deg);
+  font-size:13px;
+  line-height:2;
+}
+
+.about-text h2 {
+  font-size:34px;
+  margin:15px 0;
+}
+
+.about-text h2 em {
+  color:#159b37;
+  font-style:normal;
+}
+
+.about-text p {
+  color:#526257;
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.light-tag {
+  background:#e0fbe5;
+  color:#14752e;
+  border-color:#b8efc2;
+}
+
+/* CONTACT */
+
+.contact {
+  background:linear-gradient(115deg,#062417,#0b4c25);
+  color:white;
+  padding:45px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.contact h2 {
+  font-size:28px;
+  margin:14px 0 8px;
+}
+
+.contact p {
+  color:#d0e5d6;
+  font-size:13px;
+}
+
+.contact-box {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:20px;
+  border:1px solid #ffffff30;
+  background:#0003;
+  border-radius:15px;
+}
+
+.contact-box small {
+  display:block;
+  color:#c8e5cf;
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.contact-box a:not(.whatsapp) {
+  font-size:20px;
+  font-weight:900;
+}
+
+.contact-box b {
+  font-size:14px;
+}
+
+.whatsapp {
+  background:var(--green);
+  color:#06210e;
+  padding:12px 16px;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:900;
+}
+
+/* FOOTER */
+
+footer {
+  background:#04170e;
+  color:white;
+  padding:25px 5%;
+  text-align:center;
+}
+
+footer h2 {
+  font-size:22px;
+}
+
+footer p {
+  color:#b7cabe;
+  font-size:12px;
+  margin:8px;
+}
+
+footer > a {
+  color:var(--green);
+  font-size:13px;
+}
+
+footer small {
+  display:block;
+  color:#9db3a3;
+  margin-top:18px;
+  border-top:1px solid #1d3a29;
+  padding-top:15px;
+}
+
+/* DETAILS POPUP */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.open {
+  display:flex;
+}
+
+.modal-bg {
+  position:absolute;
+  inset:0;
+  background:#000b;
+  backdrop-filter:blur(5px);
+}
+
+.modal-box {
+  position:relative;
+  z-index:1;
+  background:white;
+  width:min(100%,560px);
+  max-height:90vh;
+  overflow:auto;
+  padding:30px;
+  border-radius:20px;
+}
+
+.close {
+  position:absolute;
+  right:15px;
+  top:12px;
+  border:none;
+  background:#edf4ef;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  font-size:23px;
+}
+
+.modal-tag {
+  color:#159b37;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.modal-box h2 {
+  margin:12px 35px 8px 0;
+  font-size:25px;
+}
+
+.detail-price {
+  font-size:33px;
+  font-weight:900;
+  color:#128432;
+}
+
+.modal-box > p {
+  color:#617066;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+.delivery {
+  display:inline-block;
+  background:#eaf9ed;
+  color:#176c2e !important;
+  padding:8px 12px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+.modal-box h3 {
+  margin:20px 0 10px;
+}
+
+.modal-box ul {
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.modal-box li {
+  font-size:12px;
+  color:#36483c;
+  padding:9px 0;
+  border-bottom:1px solid #e8eee9;
+}
+
+.modal-box li::before {
+  content:"✓ ";
+  color:#18ae3c;
+  font-weight:bold;
+}
+
+.note {
+  background:#f2f7f3;
+  padding:12px;
+  border-radius:10px;
+}
+
+.modal-buttons {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.print {
+  background:#e9f0eb;
+  color:#174528;
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .header {
+    padding:0 20px;
+  }
+
+  .nav {
+    gap:0;
+  }
+
+  .nav a {
+    padding:9px;
+    font-size:11px;
+  }
+
+  .hero {
+    padding:45px 25px;
+  }
+
+  .hero h1 {
+    font-size:43px;
+  }
+
+  .packages {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+  html {
+    scroll-padding-top:70px;
+  }
+
+  .header {
+    height:66px;
+    padding:0 15px;
+  }
+
+  .logo-icon {
+    font-size:34px;
+  }
+
+  .logo b {
+    font-size:19px;
+  }
+
+  .logo small {
+    font-size:9px;
+  }
+
+  .call {
+    display:none;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .nav {
+    display:none;
+    position:absolute;
+    top:66px;
+    left:0;
+    right:0;
+    background:#06170f;
+    flex-direction:column;
+    align-items:stretch;
+    padding:10px 15px 18px;
+  }
+
+  .nav.open {
+    display:flex;
+  }
+
+  .nav a {
+    padding:13px;
+    font-size:14px;
+  }
+
+  .hero {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    min-height:auto;
+    padding:30px 17px 20px;
+    gap:5px;
+  }
+
+  .tag {
+    font-size:9px;
+  }
+
+  .hero h1 {
+    font-size:35px;
+    letter-spacing:-1px;
+    margin:15px 0 10px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .buttons {
+    margin-top:18px;
+    gap:8px;
+  }
+
+  .btn {
+    padding:12px 15px;
+    font-size:11px;
+  }
+
+  .benefits {
+    gap:12px;
+    font-size:9px;
+    margin-top:18px;
+  }
+
+  .devices {
+    height:195px;
+    width:100%;
+    margin-top:5px;
+  }
+
+  .laptop {
+    width:76%;
+  }
+
+  .screen {
+    padding:6px;
+    border-width:3px;
+  }
+
+  .browser {
+    padding:5px;
+    font-size:7px;
+  }
+
+  .preview {
+    height:105px;
+    padding:12px;
+    gap:5px;
+  }
+
+  .preview h2 {
+    font-size:16px;
+  }
+
+  .preview p {
+    font-size:7px;
+  }
+
+  .preview b {
+    font-size:6px;
+    padding:5px 8px;
+  }
+
+  .base {
+    height:7px;
+  }
+
+  .phone {
+    width:77px;
+    height:153px;
+    border-width:3px;
+    border-radius:15px;
+    padding:10px 5px;
+    right:2%;
+  }
+
+  .notch {
+    width:29px;
+    height:6px;
+    left:21px;
+  }
+
+  .phone-head {
+    font-size:5px;
+  }
+
+  .phone-preview {
+    height:78px;
+    padding:10px 5px;
+  }
+
+  .phone-preview h3 {
+    font-size:9px;
+  }
+
+  .phone-preview small {
+    font-size:5px;
+  }
+
+  .phone-lines {
+    height:17px;
+    margin:5px 2px;
+  }
+
+  .phone-btn {
+    font-size:5px;
+    padding:4px;
+  }
+
+  .section {
+    padding:32px 14px;
+  }
+
+  .heading {
+    margin-bottom:18px;
+  }
+
+  .heading h2 {
+    font-size:23px;
+  }
+
+  .heading p {
+    font-size:11px;
+  }
+
+  .services {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .service {
+    min-height:105px;
+    border-radius:13px;
+  }
+
+  .service span {
+    font-size:29px;
+  }
+
+  .service b {
+    font-size:12px;
+  }
+
+  /* MOBILE PACKAGE CARDS */
+
+  .packages {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+
+  .package-card {
+    display:grid;
+    grid-template-columns:38px minmax(0,1fr) auto;
+    align-items:center;
+    gap:8px;
+    min-height:77px;
+    padding:10px;
+    border-radius:13px;
+  }
+
+  .package-icon {
+    display:grid;
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:36px;
+    height:36px;
+    place-items:center;
+    background:#e8f9eb;
+    color:#087b2c;
+    border-radius:10px;
+    font-size:19px;
+  }
+
+  .package-top {
+    grid-column:2;
+    grid-row:1 / span 2;
+    background:transparent;
+    color:#102019;
+    padding:0;
+  }
+
+  .package-top h3 {
+    font-size:12px;
+    margin-bottom:4px;
+  }
+
+  .package-price {
+    grid-column:3;
+    grid-row:1;
+    font-size:17px;
+    margin:0;
+    white-space:nowrap;
+  }
+
+  .package-subtitle {
+    color:#6b796f;
+    font-size:9px;
+  }
+
+  .package-preview {
+    display:none;
+  }
+
+  .package-actions {
+    grid-column:3;
+    grid-row:2;
+    padding:0;
+  }
+
+  .package-actions button {
+    width:auto;
+    min-width:100px;
+    padding:8px 9px;
+    font-size:9px;
+    white-space:nowrap;
+  }
+
+  .popular-tag {
+    right:7px;
+    font-size:7px;
+    padding:3px 7px;
+  }
+
+  .about {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .about-image {
+    width:100%;
+    min-height:155px;
+  }
+
+  .code-art {
+    padding:13px;
+    font-size:10px;
+  }
+
+  .about-text h2 {
+    font-size:27px;
+    margin:10px 0;
+  }
+
+  .about-text p {
+    font-size:12px;
+  }
+
+  .contact {
+    display:block;
+    padding:30px 17px;
+  }
+
+  .contact h2 {
+    font-size:23px;
+    line-height:1.3;
+  }
+
+  .contact p {
+    font-size:12px;
+  }
+
+  .contact-box {
+    margin-top:18px;
+    padding:14px;
+    gap:13px;
+  }
+
+  .contact-box a:not(.whatsapp) {
+    font-size:17px;
+  }
+
+  .contact-box small {
+    font-size:9px;
+  }
+
+  .contact-box b {
+    font-size:11px;
+  }
+
+  .whatsapp {
+    width:100%;
+    text-align:center;
+  }
+
+  .modal {
+    align-items:flex-end;
+    padding:8px;
+  }
+
+  .modal-box {
+    padding:23px 17px;
+    max-height:88vh;
+    border-radius:20px 20px 10px 10px;
+  }
+
+  .modal-box h2 {
+    font-size:21px;
+  }
+
+  .modal-box ul {
+    grid-template-columns:1fr;
+  }
+
+  .modal-buttons {
+    flex-direction:column;
+  }
+
+  .modal-buttons .btn {
+    width:100%;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  body * {
+    visibility:hidden !important;
+  }
+
+  .modal.open,
+  .modal.open .modal-box,
+  .modal.open .modal-box * {
+    visibility:visible !important;
+  }
+
+  .modal.open {
+    display:block !important;
+    position:absolute;
+    inset:0;
+    background:white;
+    padding:0;
+  }
+
+  .modal-bg,
+  .close,
+  .modal-buttons {
+    display:none !important;
+  }
+
+  .modal-box {
+    width:100%;
+    max-height:none;
+    overflow:visible;
+    box-shadow:none;
+    border:1px solid #aaa;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+  <a href="#home" class="logo">
+    <span class="logo-icon">◎</span>
+    <div>
+      <b><i>RK</i> Services</b>
+      <small>Build Your Online Presence</small>
+    </div>
+  </a>
+
+  <button class="menu" id="menu">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="call" href="tel:8406072426">
+    ☎ 8406072426
+  </a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="tag">
+      Professional Website Development
+    </span>
+
+    <h1>
+      Grow Your Business<br>
+      with <em>RK Services</em>
+    </h1>
+
+    <p>
+      Modern, Fast & Mobile Friendly Websites<br>
+      for Your Business, Shop or Service.
+    </p>
+
+    <div class="buttons">
+      <a href="#packages" class="btn green">
+        Get Started →
+      </a>
+
+      <a href="#services" class="btn outline">
+        Explore Services
+      </a>
+    </div>
+
+    <div class="benefits">
+      <span>⚡ Fast Delivery</span>
+      <span>✔ Affordable Price</span>
+      <span>◉ Direct Support</span>
+    </div>
+
+  </div>
+
+  <!-- LAPTOP + MOBILE PREVIEW -->
+
+  <div class="devices">
+
+    <div class="laptop">
+      <div class="screen">
+
+        <div class="browser">
+          <b>◎ RK Services</b>
+          <span>☰</span>
+        </div>
+
+        <div class="preview">
+          <small>YOUR BUSINESS</small>
+          <h2>Welcome to<br>Our Website</h2>
+          <p>Grow Together, Go Ahead...</p>
+          <b>Learn More →</b>
+        </div>
+
+      </div>
+
+      <div class="base"></div>
+    </div>
+
+    <div class="phone">
+
+      <div class="notch"></div>
+
+      <div class="phone-head">
+        ◎ Your Business ☰
+      </div>
+
+      <div class="phone-preview">
+        <h3>Welcome to<br>Our Website</h3>
+        <small>Grow Together</small>
+      </div>
+
+      <div class="phone-lines"></div>
+
+      <div class="phone-btn">
+        Learn More →
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Simple & Powerful Solutions</p>
+  </div>
+
+  <div class="services">
+
+    <div class="service">
+      <span>◎</span>
+      <b>Website<br>Development</b>
+    </div>
+
+    <div class="service">
+      <span>🛒</span>
+      <b>E-Commerce<br>Website</b>
+    </div>
+
+    <div class="service">
+      <span>▣</span>
+      <b>Admin Panel<br>Website</b>
+    </div>
+
+    <div class="service">
+      <span>▦</span>
+      <b>Product<br>Catalogue</b>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PACKAGES -->
+
+<section class="section" id="packages">
+
+  <div class="heading">
+    <h2>Our Website Packages</h2>
+    <p>Choose the perfect plan for your needs</p>
+  </div>
+
+  <div class="packages" id="packagesContainer"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+  <div class="about-image">
+
+    <div class="code-art">
+      <div>● ● ●</div>
+      <p>&lt;html&gt;</p>
+      <p>&nbsp;&nbsp;&lt;body&gt;</p>
+      <p>&nbsp;&nbsp;&nbsp;&nbsp;Website Design</p>
+      <p>&nbsp;&nbsp;&lt;/body&gt;</p>
+      <p>&lt;/html&gt;</p>
+    </div>
+
+  </div>
+
+  <div class="about-text">
+
+    <span class="tag light-tag">WHO WE ARE</span>
+
+    <h2>
+      About <em>RK Services</em>
+    </h2>
+
+    <p>
+      We create affordable and professional websites
+      for businesses, shops and service providers.
+      Our goal is to help your business build a strong
+      online presence with modern technology.
+    </p>
+
+    <a href="#contact" class="btn green">
+      Know More →
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div>
+
+    <span class="tag">
+      LET'S BUILD YOUR WEBSITE
+    </span>
+
+    <h2>
+      Ready to take your business online?
+    </h2>
+
+    <p>
+      Tell us about your business and the website you need.
+    </p>
+
+  </div>
+
+  <div class="contact-box">
+
+    <div>
+      <small>Contact Us</small>
+      <a href="tel:8406072426">8406072426</a>
+    </div>
+
+    <div>
+      <small>Timing</small>
+      <b>7 PM – 10 PM</b>
+    </div>
+
+    <a class="whatsapp"
+       href="https://wa.me/918406072426"
+       target="_blank">
+      WhatsApp Us ↗
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2><i>RK</i> Services</h2>
+
+  <p>Build Your Online Presence</p>
+
+  <a href="https://wa.me/918406072426">
+    WhatsApp
+  </a>
+
+  <small>
+    © <span id="year"></span>
+    RK Services. All Rights Reserved.
+  </small>
+
+</footer>
+
+<!-- PACKAGE DETAILS POPUP -->
+
+<div class="modal" id="modal">
+
+  <div class="modal-bg" id="modalBg"></div>
+
+  <div class="modal-box">
+
+    <button class="close" id="close">×</button>
+
+    <span class="modal-tag">
+      PACKAGE DETAILS
+    </span>
+
+    <h2 id="detailName"></h2>
+
+    <div class="detail-price" id="detailPrice"></div>
+
+    <p id="detailDescription"></p>
+
+    <p class="delivery" id="detailDelivery"></p>
+
+    <h3>What's Included</h3>
+
+    <ul id="detailFeatures"></ul>
+
+    <p class="note">
+      Domain और Hosting अलग से।
+      किसी अतिरिक्त सुविधा का खर्च पहले बताया जाएगा।
+    </p>
+
+    <div class="modal-buttons">
+
+      <a id="order"
+         class="btn green"
+         target="_blank"
+         rel="noopener">
+        Order on WhatsApp →
+      </a>
+
+      <button id="print" class="btn print">
+        Print Package
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ==================================
+   RK SERVICES PACKAGE OBJECT
+================================== */
+
+const packages = [
+
+{
+  productId:"0001",
+  name:"Basic Website",
+  price:1999,
+  priceText:"₹1,999",
+  subtitle:"1-2 Page Website",
+  deliveryTime:"3-5 Days",
+  icon:"▣",
+  description:"A simple starter website for a shop, small business or service provider.",
+  features:[
+    "1-2 Page Website",
+    "Home, About and Services Sections",
+    "Contact Form",
+    "Basic Email Integration",
+    "Mobile Friendly Design",
+    "Domain and Hosting separate"
+  ]
+},
+
+{
+  productId:"0002",
+  name:"Business Starter",
+  price:2999,
+  priceText:"₹2,999",
+  subtitle:"Up to 3 Pages",
+  deliveryTime:"4-6 Days",
+  icon:"▣",
+  description:"A clean business website with useful ways for customers to contact you.",
+  features:[
+    "Up to 3 Pages",
+    "Home, About, Services and Contact",
+    "Mobile Responsive Design",
+    "Contact Form",
+    "Email Integration",
+    "WhatsApp Chat Button",
+   
+    "Social Media Links",
+    "Domain and Hosting separate"
+  ]
+},
+
+{
+  productId:"0003",
+  name:"Basic Admin Panel",
+  price:5999,
+  priceText:"₹5,999",
+  subtitle:"Website with Admin Panel",
+  deliveryTime:"7-10 Days",
+  icon:"⚙",
+  popular:true,
+  description:"A business website with an admin area for managing selected website content.",
+  features:[
+    "Up to 5 Pages",
+    "Professional Website Design",
+    "Mobile Responsive Design",
+    "Admin Login System",
+    "Text and Image Management",
+    "Contact Form",
+    "Email Integration",
+    "WhatsApp Integration",
+   
+    "Domain and Hosting separate"
+  ]
+},
+
+{
+  productId:"0004",
+  name:"Professional Website",
+  price:9999,
+  priceText:"₹9,999",
+  subtitle:"Blog and Advanced Design",
+  deliveryTime:"10-14 Days",
+  icon:"★",
+  description:"A larger custom website for a growing business.",
+  features:[
+    "Up to 8 Pages",
+    "Custom Website Design",
+    "Mobile Responsive Design",
+    "Advanced Admin Panel",
+   
+    "Content Management",
+    "Contact and Enquiry Management",
+    "WhatsApp Integration",
+   
+    "Domain and Hosting separate"
+  ]
+},
+
+{
+  productId:"0005",
+  name:"Product Catalogue",
+  price:14999,
+  priceText:"₹14,999",
+  subtitle:"Show Your Products",
+  deliveryTime:"12-16 Days",
+  icon:"◆",
+  description:"Show your products online with categories, photos and enquiry options.",
+  features:[
+    "Up to 10 Pages",
+    "Product Catalogue",
+    "Initial 50 Products Upload",
+    "Product Categories",
+    "Product Images and Details",
+    "Product Search",
+    "Admin Panel",
+    "Add and Edit Products",
+    "WhatsApp Enquiry",
+    "Contact Form",
+    "Mobile Responsive Design",
+    "Domain and Hosting separate"
+  ]
+},
+
+{
+  productId:"0006",
+  name:"E-Commerce Website",
+  price:24999,
+  priceText:"₹24,999",
+  subtitle:"Sell Online Easily",
+  deliveryTime:"18-25 Days",
+  icon:"🛒",
+  description:"An online store for customers to browse products and place orders.",
+  features:[
+    "Custom E-commerce Design",
+    "Initial 20 Products Upload",
+    "Product Categories",
+    "Shopping Cart",
+    "Customer Registration and Login",
+    "Checkout System",
+    "Payment Gateway Integration",
+    "Order Management",
+    "Admin Dashboard",
+    "Basic Stock Management",
+    "Order Status Management",
+    "Mobile Responsive Design",
+    "Domain and Hosting separate"
+  ]
+}
+
+];
+
+
+/* ==================================
+   DISPLAY PACKAGE CARDS
+================================== */
+
+const container =
+document.getElementById("packagesContainer");
+
+function showPackages() {
+
+  container.innerHTML = packages.map((item,index)=>{
+
+    return `
+
+    <article class="package-card">
+
+      ${item.popular ?
+        '<span class="popular-tag">POPULAR</span>' : ''
+      }
+
+      <div class="package-icon">
+        ${item.icon}
+      </div>
+
+      <div class="package-top">
+
+        <h3>${item.name}</h3>
+
+        <div class="package-price">
+          ${item.priceText}
+        </div>
+
+        <div class="package-subtitle">
+          ${item.subtitle}
+        </div>
+
+      </div>
+
+      <ul class="package-preview">
+
+        ${item.features.slice(0,3).map(feature=>
+          `<li>${feature}</li>`
+        ).join("")}
+
+      </ul>
+
+      <div class="package-actions">
+
+        <button onclick="showDetails(${index})">
+          View Details →
+        </button>
+
+      </div>
+
+    </article>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* ==================================
+   PACKAGE DETAILS
+================================== */
+
+const modal = document.getElementById("modal");
+
+function showDetails(index) {
+
+  const item = packages[index];
+
+  document.getElementById("detailName").textContent =
+  item.name;
+
+  document.getElementById("detailPrice").textContent =
+  item.priceText;
+
+  document.getElementById("detailDescription").textContent =
+  item.description;
+
+  document.getElementById("detailDelivery").textContent =
+  "Estimated Delivery: " + item.deliveryTime;
+
+  const featureList =
+  document.getElementById("detailFeatures");
+
+  featureList.innerHTML = "";
+
+  item.features.forEach(feature=>{
+
+    const li = document.createElement("li");
+
+    li.textContent = feature;
+
+    featureList.appendChild(li);
+
+  });
+
+  const message =
+  `Hello RK Services, I am interested in ${item.name} (${item.priceText}). Please share the details.`;
+
+  document.getElementById("order").href =
+  "https://wa.me/918406072426?text=" +
+  encodeURIComponent(message);
+
+  modal.classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+
+/* CLOSE POPUP */
+
+function closeModal() {
+
+  modal.classList.remove("open");
+
+  document.body.style.overflow = "";
+
+}
+
+document.getElementById("close")
+.addEventListener("click",closeModal);
+
+document.getElementById("modalBg")
+.addEventListener("click",closeModal);
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape") {
+    closeModal();
+  }
+
+});
+
+
+/* PRINT PACKAGE */
+
+document.getElementById("print")
+.addEventListener("click",()=>{
+
+  window.print();
+
+});
+
+
+/* MOBILE MENU */
+
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+menu.addEventListener("click",()=>{
+
+  nav.classList.toggle("open");
+
+  menu.textContent =
+  nav.classList.contains("open") ? "×" : "☰";
+
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+
+  link.addEventListener("click",()=>{
+
+    nav.classList.remove("open");
+
+    menu.textContent="☰";
+
+  });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+/* START WEBSITE */
+
+showPackages();
+
+</script>
+
+</body>
+</html>
+
